@@ -1,0 +1,74 @@
+======================================================================
+FEATURE ENGINEERING DOCUMENTATION
+======================================================================
+
+Created: 2025-12-09 17:02:26.705398
+Dataset: data/stock_data_features.csv
+
+Shape: 22,907,402 rows × 26 columns
+
+FEATURE CATEGORIES:
+----------------------------------------------------------------------
+
+Identifiers (2 features):
+  - Ticker
+  - Date
+
+Price Data (5 features):
+  - Open
+  - High
+  - Low
+  - Close
+  - Adj Close
+
+Volume (1 features):
+  - Volume
+
+Returns (3 features):
+  - Return
+  - Log_Return
+  - Adj_Return
+
+Volatility (3 features):
+  - Volatility_5d
+  - Volatility_20d
+  - Volatility_60d
+
+Moving Averages (5 features):
+  - MA_5d
+  - MA_20d
+  - MA_50d
+  - MA_200d
+  - Volume_MA_20d
+
+Momentum (2 features):
+  - Momentum_5d
+  - Momentum_20d
+
+Volume Features (5 features):
+  - Volume
+  - Volume_MA_20d
+  - Volume_Ratio
+  - Volume_Spike
+  - Volume_ZScore
+
+Anomaly Flags (3 features):
+  - Volume_Spike
+  - Volume_ZScore
+  - Extreme_Volume
+
+Other (1 features):
+  - AdjClose_Was_Fixed
+
+
+KEY FEATURE DESCRIPTIONS:
+----------------------------------------------------------------------
+Return: Daily return (Close_t - Close_t-1) / Close_t-1
+Log_Return: Logarithmic return ln(Close_t / Close_t-1)
+Volatility_Xd: Rolling standard deviation of returns over X days
+MA_Xd: Simple moving average of Close price over X days
+Momentum_Xd: Rate of change over X days
+Volume_Ratio: Current volume / 20-day average volume
+Volume_Spike: Binary flag (1 if Volume_Ratio > 2.0)
+Volume_ZScore: Standardized volume (mean=0, std=1)
+Extreme_Volume: Binary flag (1 if |Volume_ZScore| > 3)

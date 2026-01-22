@@ -1,0 +1,33 @@
+======================================================================
+DATA CLEANING SUMMARY
+======================================================================
+
+Cleaned Date: 2025-12-09 11:11:19.986368
+Original file: Multiple CSV files from Kaggle
+Output file: data/stock_data_clean.csv
+
+Dataset Shape:
+  Rows: 22,896,063
+  Columns: 9
+
+Date Range:
+  From: 1962-01-02 00:00:00
+  To: 2020-04-01 00:00:00
+
+Companies: 5,672
+
+Data Quality:
+  Missing values: 0
+  Duplicates: 0 (removed)
+  Data completeness: 100.00%
+
+Columns:
+  - Date (datetime64[ns])
+  - Open (float64)
+  - High (float64)
+  - Low (float64)
+  - Close (float64)
+  - Adj Close (float64)
+  - Volume (float64)
+  - Ticker (category)
+  - AdjClose_Was_Fixed (bool)

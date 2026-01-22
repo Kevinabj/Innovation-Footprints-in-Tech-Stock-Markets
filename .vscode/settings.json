@@ -1,0 +1,27 @@
+{
+    "python.defaultInterpreterPath": "C:\\Users\\abouj\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "jupyter.kernels.filter": [],
+    "jupyter.widgetScriptSources": ["jsdelivr.com", "unpkg.com"],
+    "notebook.output.textLineLimit": 500,
+    "python.terminal.activateEnvironment": true,
+    "jupyter.jupyterServerType": "local",
+    "jupyter.notebookFileRoot": "${workspaceFolder}",
+    "python.experiments.enabled": false,
+    "notebook.kernelProviderAssociations": {
+        "jupyter-notebook": [
+            "ms-toolsai.jupyter"
+        ]
+    },
+    "jupyter.interactiveWindow.creationMode": "perFile",
+    "notebook.markdown.fontSize": 14,
+    "notebook.cellToolbarLocation": {
+        "default": "right",
+        "jupyter-notebook": "left"
+    }
+}
+
+
+
+
+
+

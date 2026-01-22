@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation Score Explorer - NVDA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050814;
+            --panel: #0d1024;
+            --panel-alt: #0f1530;
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #ffc46a;
+            --muted: #9fb0ff;
+            --text: #e8edff;
+        }
+        html { background: var(--bg); }
+        body {
+            background: radial-gradient(circle at 20% 20%, #0f1a3d 0, transparent 30%),
+                        radial-gradient(circle at 80% 10%, #0c3650 0, transparent 24%),
+                        radial-gradient(circle at 40% 70%, #1b1645 0, transparent 24%),
+                        #050814;
+            color: var(--text);
+            font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .dashboard-container { max-width: 1200px; margin: 0 auto; }
+        .header { text-align: center; padding: 20px 0 30px; }
+        .header h1 { color: var(--accent); font-size: 2.2rem; margin: 0 0 8px; }
+        .header p { color: var(--muted); margin: 0; }
+        .content { display: flex; gap: 20px; flex-wrap: wrap; }
+        .chart-panel { flex: 2; min-width: 600px; background: var(--panel); border-radius: 12px; padding: 20px; border: 1px solid var(--border); }
+        .score-panel { flex: 1; min-width: 280px; background: var(--panel); border-radius: 12px; padding: 25px; border: 1px solid var(--border); }
+        .score-number { font-size: 72px; font-weight: 700; color: #4ade80; text-align: center; margin: 0; text-shadow: 0 0 30px #4ade8040; }
+        .score-label { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 15px; }
+        .category-badge { text-align: center; margin-bottom: 20px; }
+        .category-badge span { background: #4ade80; color: #050814; padding: 8px 24px; border-radius: 20px; font-weight: 700; font-size: 13px; }
+        .divider { border: none; border-top: 1px solid var(--border); margin: 15px 0; }
+        .metric { margin: 10px 0; }
+        .metric-label { color: var(--muted); }
+        .metric-value { color: var(--text); }
+        .positive { color: #4ade80; font-weight: 600; }
+        .negative { color: #f87171; font-weight: 600; }
+        .score-breakdown { margin-top: 15px; }
+        .score-breakdown h4 { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
+        .score-breakdown ul { list-style: none; padding: 0; margin: 0; }
+        .score-breakdown li { font-size: 12px; margin: 5px 0; }
+        @media (max-width: 900px) { .content { flex-direction: column; } .chart-panel { min-width: 100%; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>🔬 Innovation Score Explorer</h1>
+            <p>Analyzing NVDA around 2023-05-24</p>
+        </div>
+        <div class="content">
+            <div class="chart-panel">
+                <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.3.0.min.js" integrity="sha256-bO3dS6yCpk9aK4gUpNELtCiDeSYvGYnK7jFI58NQnHI=" crossorigin="anonymous"></script>                <div id="694f86fe-e2a5-4d3c-8f26-b0d8fcf7a77e" class="plotly-graph-div" style="height:500px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("694f86fe-e2a5-4d3c-8f26-b0d8fcf7a77e")) {                    Plotly.newPlot(                        "694f86fe-e2a5-4d3c-8f26-b0d8fcf7a77e",                        [{"fill":"tozeroy","fillcolor":"rgba(74, 222, 128, 0.15)","hovertemplate":"Day: %{x}\u003cbr\u003eReturn: %{y:.2f}%\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#4ade80","width":3},"mode":"lines","name":"Cumulative Return","x":{"dtype":"i1","bdata":"4uPk5ebn6Onq6+zt7u\u002fw8fLz9PX29\u002fj5+vv8\u002ff7\u002fAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHg=="},"y":{"dtype":"f8","bdata":"9CvlJH16KsDGjHpvJLAqwFWuH+CMwSjA3uaLJXQoJ8CWXKDPg80iwLCrzpLkEiHAGAt\u002fkXF9JsAKNwFvSmQmwB+90Ktk5SbAnZM3W1okLMAgsFJslHUnwFonNTTlsCXAOGrRvQdEIsB93K64A1MVwAps\u002fa0\u002ffh7AAHxxnCzrIcDq6xIzj30jwLjs9Eo+VhjAubRS4uMqEsD2m78SvsMZwNKHKWfUphXA1MINukasGcBvg57xVMocwOEhbSbTwhTArFCvrf1aEcBeIJLIm9zyv4b3u7hO3Q1ABL2\u002fQ+IEA0CcdVXIrrYAQNCTlrXKb98\u002fAAAAAAAAAAByBJRaoV44QOxA\u002feFsiDtAf06TTQtZP0Dp1bZBPeQ3QNiWovkuOz5A6jhrLdLHPEAeno4\u002fDEU8QDkcg96jkzpA2a30ZYm6NkANu0x8RB46QCI0OjpB+DpAhGIWfSxNPUCLnvVPJSxBQMaTQBUPaERA7PI\u002fatrXQ0BIhvsnM+hDQAbap2gFvEVAcNB4\u002fyx8RECKnLlYynNEQE+Jolu7HUNA1vbizamIQEBqqyRZI5JCQJ8pYq34U0FAtn085U7YQEDA+gg9t0RDQHuGKEk+c0NAC5pYaABLQ0DuAnMnTPFCQGUoxWX5mENAoADHTZIRQ0A="},"type":"scatter"},{"marker":{"color":"#ffc46a","size":12,"symbol":"star"},"mode":"markers","name":"Event Day","x":[0],"y":[0.0],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"title":{"font":{"size":20,"color":"#ffc46a"},"text":"\u003cb\u003eNVDA\u003c\u002fb\u003e - Innovation Score: 75","x":0.5},"xaxis":{"title":{"font":{"color":"#9fb0ff"},"text":"Days Relative to Event"},"tickfont":{"color":"#e8edff"},"gridcolor":"rgba(255,255,255,0.05)"},"yaxis":{"title":{"font":{"color":"#9fb0ff"},"text":"Cumulative Return (%)"},"tickfont":{"color":"#e8edff"},"gridcolor":"rgba(255,255,255,0.05)"},"font":{"color":"#e8edff","family":"\"Source Sans 3\", Arial, sans-serif"},"paper_bgcolor":"#0d1024","plot_bgcolor":"#0d1024","showlegend":false,"height":500,"shapes":[{"line":{"color":"#ffc46a","dash":"dash","width":2},"type":"line","x0":0,"x1":0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}]},                        {"responsive": true}                    )                };            </script>        </div>
+            </div>
+            <div class="score-panel">
+                <p class="score-number">75</p>
+                <p class="score-label">Innovation Score</p>
+                <div class="category-badge"><span>Transformative</span></div>
+                <hr class="divider">
+                <div class="metric"><span class="metric-label">Company: </span><span style="color: var(--accent);">NVDA</span></div>
+                <div class="metric"><span class="metric-label">Event Date: </span><span class="metric-value">2023-05-24</span></div>
+                <hr class="divider">
+                <div class="metric"><span class="metric-label">30-Day Return: </span><span class="positive">+38.14%</span></div>
+                <div class="metric"><span class="metric-label">Event Day Return: </span><span class="negative">-0.49%</span></div>
+                <div class="metric"><span class="metric-label">Pre-Event Vol: </span><span class="metric-value">2.14%</span></div>
+                <div class="metric"><span class="metric-label">Post-Event Vol: </span><span class="metric-value">5.06%</span></div>
+                <div class="metric"><span class="metric-label">Volume Change: </span><span class="positive">+37.2%</span></div>
+                <hr class="divider">
+                <div class="score-breakdown">
+                    <h4>Score Breakdown:</h4>
+                    <ul>
+                        <li style="color: #4ade80;">60+ = Transformative</li>
+                        <li style="color: #60a5fa;">40-59 = Strong Innovation</li>
+                        <li style="color: #fbbf24;">20-39 = Moderate</li>
+                        <li style="color: #f87171;">&lt;20 = Weak/Negative</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
